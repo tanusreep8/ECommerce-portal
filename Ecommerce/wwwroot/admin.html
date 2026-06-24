@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+
+    <nav class="admin-nav">
+        <h2>🛒 Admin Panel</h2>
+        <div class="nav-links">
+            <button onclick="showTab('products')">📦 Products</button>
+            <button onclick="showTab('customers')">👥 Customers</button>
+            <button onclick="logout()">🚪 Logout</button>
+        </div>
+    </nav>
+
+
+    <div class="admin-container">
+
+        <div id="tab-products" class="tab-content active">
+
+            <h2>➕ Add Product</h2>
+            <input type="number" id="id" placeholder="Product ID" />
+            <input type="text" id="name" placeholder="Product Name" />
+            <input type="number" id="price" placeholder="Price" />
+            <input type="number" id="stock" placeholder="Stock" />
+            <input type="text" id="image" placeholder="Image URL" />
+            <button onclick="addProduct()">Add Product</button>
+
+            <hr />
+
+            <h2>📦 Product List</h2>
+            <div id="products"></div>
+        </div>
+
+        <div id="tab-customers" class="tab-content">
+            <h2>👥 Registered Customers</h2>
+            <div id="customers"></div>
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+    <script>
+
+        window.onload = function () {
+            showTab('products');
+            viewProducts();
+        };
+    </script>
+</body>
+
+</html>

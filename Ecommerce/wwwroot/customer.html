@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+
+    <nav class="customer-nav">
+        <h2>🛍️ My Store</h2>
+        <div class="nav-links">
+            <button onclick="showTab('products')">📦 Products</button>
+            <button onclick="showTab('cart')">🛒 Cart (<span id="cart-count">0</span>)</button>
+            <button onclick="logout()">🚪 Logout</button>
+        </div>
+        <div class="search-box">
+            <input type="text" id="search" placeholder="Search products..." />
+            <button onclick="searchProducts()">🔍 Search</button>
+        </div>
+    </nav>
+
+
+    <div class="customer-container">
+
+
+        <div id="tab-products" class="tab-content active">
+            <div id="products"></div>
+        </div>
+
+        <div id="tab-cart" class="tab-content">
+            <h2>🛒 Your Cart</h2>
+            <div id="cart"></div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+
+        window.onload = function () {
+            showTab('products');
+            getProducts();
+            loadCart();
+        };
+    </script>
+</body>
+
+</html>
